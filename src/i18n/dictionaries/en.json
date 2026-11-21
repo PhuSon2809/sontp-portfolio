@@ -1,0 +1,281 @@
+{
+  "meta": {
+    "title": "Trần Phú Sơn — Front-end Developer",
+    "description": "Front-end Developer with 3+ years building web and mobile products with React, React Native and TypeScript."
+  },
+  "nav": {
+    "about": "About",
+    "skills": "Skills",
+    "experience": "Experience",
+    "projects": "Projects",
+    "contact": "Contact",
+    "cta": "Let's talk",
+    "openMenu": "Open menu",
+    "language": "Language",
+    "home": "Back to top"
+  },
+  "hero": {
+    "badge": "Open to new opportunities",
+    "title": "Crafting fast, beautiful interfaces for web & mobile",
+    "subtitle": "I'm Trần Phú Sơn — a Front-end Developer building products with React, React Native and TypeScript.",
+    "primaryCta": "View projects",
+    "secondaryCta": "Get in touch",
+    "giant": "Front-end",
+    "roleCard": {
+      "title": "Front-end Developer",
+      "company": "@ Devtify Technologies",
+      "location": "Ho Chi Minh City, Vietnam"
+    },
+    "statCard": {
+      "value": "3+",
+      "label": "years shipping web & mobile products"
+    },
+    "platformsCard": "Web · Mobile · Web3",
+    "scroll": "Scroll to explore"
+  },
+  "about": {
+    "eyebrow": "About me",
+    "statement": "I build large-scale web apps and polished mobile experiences — from modular monorepos and shared UI kits to animated, video-rich React Native apps. I care about clean, maintainable code, smooth user experiences and close collaboration with designers and back-end teams.",
+    "goal": "Next goal: growing into a front-end lead role.",
+    "stats": [
+      {
+        "value": 3,
+        "suffix": "+",
+        "label": "Years of experience"
+      },
+      {
+        "value": 10,
+        "suffix": "+",
+        "label": "Projects shipped"
+      },
+      {
+        "value": 3,
+        "suffix": "",
+        "label": "Platforms: web, mobile, Web3"
+      },
+      {
+        "value": 2,
+        "suffix": "",
+        "label": "Apps live on the stores"
+      }
+    ]
+  },
+  "skills": {
+    "eyebrow": "Tech stack",
+    "heading": "Tools I use to ship",
+    "groups": {
+      "core": "Core",
+      "ui": "UI & Motion",
+      "state": "State & Data",
+      "mobile": "Mobile",
+      "tooling": "Tooling",
+      "backend": "Back-end basics"
+    }
+  },
+  "experience": {
+    "eyebrow": "Experience",
+    "heading": "Where I've been building",
+    "present": "Present",
+    "items": {
+      "devtify": {
+        "role": "Front-end Developer",
+        "type": "Full-time · On-site",
+        "summary": "Building web and mobile front-ends for clients in insurance, education and e-commerce.",
+        "highlights": [
+          "Develop shared UI libraries and a modular front-end architecture in a pnpm + Turborepo monorepo.",
+          "Ship role-based access control, data export and PDF generation across business modules.",
+          "Build ERA Kids, a life-skills learning app for kids on iOS and Android, plus its admin & teacher portal.",
+          "Work in an Agile team with GitLab CI/CD, code reviews and conventional commits."
+        ]
+      },
+      "beEarning": {
+        "role": "Front-end Developer (ReactJS)",
+        "type": "Full-time",
+        "summary": "Built interfaces for Web3 products integrated with blockchain smart contracts.",
+        "highlights": [
+          "Developed Metanode App — a cross-platform mini OS with wallet, DEX, order and settings sub-apps.",
+          "Integrated smart contracts (via postMessage) and RESTful APIs with React + TypeScript.",
+          "Built a Web3 e-commerce platform: customer storefront and admin CMS.",
+          "Created a Three.js-powered 3D landing page for FI-AI."
+        ]
+      },
+      "freelance": {
+        "role": "Front-end Web Developer",
+        "type": "Freelance",
+        "summary": "Owned the front-end of client products end to end — from Figma design to production.",
+        "highlights": [
+          "Alter Result Fashion: storefront with PayPal checkout, multi-currency and a brand management dashboard.",
+          "MBKC: order management system for multi-brand kitchen centers, connecting GrabFood, Baemin and more.",
+          "Designed UI/UX in Figma, defined folder structure and code base, integrated APIs."
+        ]
+      },
+      "fptSoftware": {
+        "role": "Front-end Web Developer",
+        "type": "Internship",
+        "summary": "Built the FA Training Program System for lecturers and students of FPT Software Academy.",
+        "highlights": [
+          "Defined the project structure and code base.",
+          "Built around 60% of the look and feel of the web app."
+        ]
+      }
+    }
+  },
+  "projects": {
+    "eyebrow": "Selected work",
+    "heading": "Projects I'm proud of",
+    "description": "A mix of production platforms, mobile apps and Web3 products — built with teams and on my own.",
+    "links": {
+      "live": "Live site",
+      "code": "Source",
+      "appStore": "App Store",
+      "googlePlay": "Google Play"
+    },
+    "private": "Private project",
+    "dragHint": "Keep scrolling",
+    "items": {
+      "ims": {
+        "title": "IMS — Insurance Management",
+        "category": "Enterprise platform",
+        "description": "A modular, multi-tenant insurance platform with an operations portal and a customer self-service portal. I built accounting, compliance, IAM and learning modules, and a shared shadcn/ui kit used across every app.",
+        "role": "Front-end Developer — business modules & shared UI kit",
+        "overview": "IMS is a modular, multi-tenant insurance management platform made up of an admin/operations portal and a customer self-service portal. Both apps are assembled from shared business modules living in a pnpm + Turborepo monorepo.",
+        "features": [
+          "Accounting module: remittances, cash items & cash applications, aging reports and remittance statement PDFs.",
+          "Agreements & Compliance: form submissions, licensing and expense reports.",
+          "Vendors, IAM, Products and a Learning module with courses, lessons, enrollment and progress tracking.",
+          "Major contributor to the shared shadcn/ui kit: data tables, filters, infinite selects, tabs, PDF viewer and export models used by every app.",
+          "Granular, dual-permission access control across modules.",
+          "Set up the customer portal on React Router 7 with Husky, commitlint and lint-staged."
+        ]
+      },
+      "eraKids": {
+        "title": "ERA Kids",
+        "category": "Mobile app · iOS & Android",
+        "description": "A life-skills learning app for children aged 3–10: video lessons, interactive exercises with instant feedback, a parent dashboard and themes — plus a web portal for admins and teachers.",
+        "role": "Front-end Developer — mobile app & admin portal",
+        "overview": "ERA Kids is a life-skills learning app for children aged 3–10 on iOS and Android, published by the Institute of Education Sciences and Training Research, together with a web portal for admins and teachers.",
+        "features": [
+          "Exercises with instant feedback, video lessons and an article & FAQ library.",
+          "Parent dashboard for tracking learning progress, avatar customization, app-wide themes and favorites.",
+          "Support tickets and expert consultation flows on mobile and web.",
+          "Improved tablet layouts, video playback and iOS background notifications.",
+          "Admin & teacher portal: dashboard, FAQ and exercise management, lesson schedules, a Tiptap rich-text editor, class-code export and user import."
+        ]
+      },
+      "metanodeApp": {
+        "title": "Metanode App",
+        "category": "Web3 · Cross-platform",
+        "description": "A mini operating system on Windows and mobile with Wallet, DEX, Order and Profile sub-apps — token transfers, spot & P2P trading and QR ordering, all talking to smart contracts.",
+        "role": "Front-end Developer — wallet, DEX and order sub-apps",
+        "overview": "Metanode App is a cross-platform application for Windows and mobile, designed as a mini operating system. Its sub-apps talk to smart contracts through the native layer using postMessage.",
+        "features": [
+          "Wallet App: multiple wallets, token transfers and deposits, transaction signing and history, Visa card top-ups.",
+          "DEX App: token trading with spot and P2P orders, charts, order books and advanced order types.",
+          "Order App: customers scan a QR menu to order and pay; staff handle orders in real time; managers track sales and run promotions.",
+          "Profile & Setting apps: create or import accounts, digital identity, backups and device permissions.",
+          "More sub-apps: Deploy Token, Swap Token, ENS, P2P, Message and others."
+        ]
+      },
+      "web3Ecommerce": {
+        "title": "Web3 E-commerce",
+        "category": "Web3 · Storefront & CMS",
+        "description": "Two web apps — a customer storefront and an admin CMS for products, orders and retailers — integrated with smart contracts through iframe postMessage.",
+        "role": "Front-end Developer",
+        "overview": "A Web3 commerce system made of two separate web apps — a customer storefront and an admin CMS. Both are integrated with smart contracts through iframe postMessage for secure, synchronized blockchain interactions.",
+        "features": [
+          "Customer web: browse products, view details and purchase.",
+          "Admin CMS: manage products, users, orders and retailer lists.",
+          "Smart contract integration via iframe postMessage alongside RESTful APIs."
+        ]
+      },
+      "fiAi": {
+        "title": "FI-AI Landing",
+        "category": "Landing page · 3D",
+        "description": "A company landing page with interactive 3D visuals built with Three.js.",
+        "role": "Front-end Developer",
+        "overview": "Landing pages introducing FI-AI, enhanced with interactive 3D visuals built with Three.js.",
+        "features": [
+          "Interactive 3D scenes rendered with Three.js.",
+          "Responsive landing layout presenting the company.",
+          "Shipped in about two months (Sep – Oct 2024)."
+        ]
+      },
+      "alterResult": {
+        "title": "Alter Result Fashion",
+        "category": "E-commerce · Freelance",
+        "description": "A fashion storefront with PayPal checkout, loyalty points and multi-currency pricing, plus a dashboard where brands manage products, orders, discounts and analytics.",
+        "role": "Front-end Developer (freelance) — from Figma to production",
+        "overview": "Alter Result Fashion helps brands build their image, reach customers and support purchasing: a storefront for shoppers and a management app for brands.",
+        "features": [
+          "Guests and members browse products, add to cart and check out with PayPal.",
+          "Order history, loyalty points and order reviews.",
+          "Multi-currency pricing per country.",
+          "Brand dashboard: brand info, products, orders, discount codes, reviews, customer accounts, settings and analytics.",
+          "Designed the UI/UX in Figma, defined the folder structure and code base, integrated APIs and tested manually."
+        ]
+      },
+      "mbkc": {
+        "title": "MBKC",
+        "category": "Order management · Freelance",
+        "description": "An order management system for multi-brand kitchen centers that unifies orders and products from food-delivery platforms like GrabFood and Baemin.",
+        "role": "Front-end Developer (freelance) — team of 5",
+        "overview": "MBKC serves the multi-brand kitchen center model: it gives food businesses kitchen space and unifies orders and products from delivery platforms such as GrabFood and Baemin in one system.",
+        "features": [
+          "Unified order and product management instead of working in each delivery platform separately.",
+          "Management web app for kitchen centers and their brands.",
+          "Designed the UI/UX in Figma, built the code base, integrated APIs and wrote documentation."
+        ]
+      },
+      "faTraining": {
+        "title": "FA Training Program",
+        "category": "Education platform · Internship",
+        "description": "A platform for FPT Software Academy where lecturers manage classes, syllabuses and materials and students follow their schedule.",
+        "role": "Front-end Developer (intern)",
+        "overview": "A platform for lecturers and students of FPT Software Academy. Lecturers publish class schedules, create classes, training programs and syllabuses and share materials; students follow their classes and subjects.",
+        "features": [
+          "Class, training program and syllabus management for lecturers.",
+          "Schedules and learning materials for students.",
+          "Defined the project structure and code base, and built about 60% of the look and feel."
+        ]
+      }
+    },
+    "detail": {
+      "back": "All projects",
+      "overview": "Overview",
+      "role": "My role",
+      "category": "Type",
+      "year": "Year",
+      "features": "What I built",
+      "stack": "Tech stack",
+      "links": "Links",
+      "gallery": "Gallery",
+      "galleryHint": "Screenshots coming soon",
+      "next": "Next project"
+    },
+    "viewProject": "View case study"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "heading": "Let's build something great together",
+    "description": "I'm open to front-end roles and interesting projects. The fastest way to reach me is email.",
+    "emailCta": "Send me an email",
+    "copy": "Copy email",
+    "copied": "Copied!",
+    "socials": "Elsewhere"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "builtWith": "Built with Next.js, Tailwind CSS & GSAP",
+    "backToTop": "Back to top"
+  },
+  "cursor": {
+    "view": "View",
+    "next": "Next",
+    "open": "Open"
+  },
+  "notFound": {
+    "title": "This page drifted away",
+    "description": "The page you're looking for doesn't exist.",
+    "back": "Back home"
+  }
+}

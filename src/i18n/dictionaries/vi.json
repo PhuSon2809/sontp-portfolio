@@ -1,0 +1,281 @@
+{
+  "meta": {
+    "title": "Trần Phú Sơn — Front-end Developer",
+    "description": "Front-end Developer với hơn 3 năm kinh nghiệm xây dựng sản phẩm web và mobile bằng React, React Native và TypeScript."
+  },
+  "nav": {
+    "about": "Giới thiệu",
+    "skills": "Kỹ năng",
+    "experience": "Kinh nghiệm",
+    "projects": "Dự án",
+    "contact": "Liên hệ",
+    "cta": "Trò chuyện",
+    "openMenu": "Mở menu",
+    "language": "Ngôn ngữ",
+    "home": "Lên đầu trang"
+  },
+  "hero": {
+    "badge": "Sẵn sàng cho cơ hội mới",
+    "title": "Kiến tạo giao diện web & mobile nhanh, đẹp và mượt mà",
+    "subtitle": "Mình là Trần Phú Sơn — Front-end Developer xây dựng sản phẩm với React, React Native và TypeScript.",
+    "primaryCta": "Xem dự án",
+    "secondaryCta": "Liên hệ mình",
+    "giant": "Front-end",
+    "roleCard": {
+      "title": "Front-end Developer",
+      "company": "@ Devtify Technologies",
+      "location": "TP. Hồ Chí Minh, Việt Nam"
+    },
+    "statCard": {
+      "value": "3+",
+      "label": "năm xây dựng sản phẩm web & mobile"
+    },
+    "platformsCard": "Web · Mobile · Web3",
+    "scroll": "Cuộn để khám phá"
+  },
+  "about": {
+    "eyebrow": "Về mình",
+    "statement": "Mình xây dựng các web app quy mô lớn và trải nghiệm mobile chỉn chu — từ monorepo dạng module, bộ UI kit dùng chung đến những ứng dụng React Native giàu video và hiệu ứng. Mình coi trọng code sạch, dễ bảo trì, trải nghiệm mượt mà và sự phối hợp chặt chẽ với designer và đội back-end.",
+    "goal": "Mục tiêu tiếp theo: phát triển lên vai trò front-end lead.",
+    "stats": [
+      {
+        "value": 3,
+        "suffix": "+",
+        "label": "Năm kinh nghiệm"
+      },
+      {
+        "value": 10,
+        "suffix": "+",
+        "label": "Dự án đã triển khai"
+      },
+      {
+        "value": 3,
+        "suffix": "",
+        "label": "Nền tảng: web, mobile, Web3"
+      },
+      {
+        "value": 2,
+        "suffix": "",
+        "label": "Ứng dụng trên store"
+      }
+    ]
+  },
+  "skills": {
+    "eyebrow": "Công nghệ",
+    "heading": "Công cụ mình dùng mỗi ngày",
+    "groups": {
+      "core": "Nền tảng",
+      "ui": "UI & Hiệu ứng",
+      "state": "State & Dữ liệu",
+      "mobile": "Mobile",
+      "tooling": "Công cụ",
+      "backend": "Back-end cơ bản"
+    }
+  },
+  "experience": {
+    "eyebrow": "Kinh nghiệm",
+    "heading": "Hành trình làm nghề",
+    "present": "Hiện tại",
+    "items": {
+      "devtify": {
+        "role": "Front-end Developer",
+        "type": "Toàn thời gian · Tại văn phòng",
+        "summary": "Xây dựng front-end web và mobile cho khách hàng trong lĩnh vực bảo hiểm, giáo dục và thương mại điện tử.",
+        "highlights": [
+          "Phát triển thư viện UI dùng chung và kiến trúc front-end dạng module trong monorepo pnpm + Turborepo.",
+          "Triển khai phân quyền theo vai trò, xuất dữ liệu và tạo PDF cho các module nghiệp vụ.",
+          "Xây dựng ERA Kids — ứng dụng dạy kỹ năng sống cho trẻ trên iOS và Android, kèm cổng quản trị cho admin và giáo viên.",
+          "Làm việc theo Agile với GitLab CI/CD, code review và conventional commits."
+        ]
+      },
+      "beEarning": {
+        "role": "Front-end Developer (ReactJS)",
+        "type": "Toàn thời gian",
+        "summary": "Xây dựng giao diện cho các sản phẩm Web3 tích hợp smart contract trên blockchain.",
+        "highlights": [
+          "Phát triển Metanode App — hệ điều hành mini đa nền tảng với các ứng dụng con Wallet, DEX, Order, Setting.",
+          "Tích hợp smart contract (qua postMessage) và RESTful API bằng React + TypeScript.",
+          "Xây dựng nền tảng thương mại điện tử Web3 gồm web khách hàng và CMS quản trị.",
+          "Làm landing page 3D cho FI-AI bằng Three.js."
+        ]
+      },
+      "freelance": {
+        "role": "Front-end Web Developer",
+        "type": "Freelance",
+        "summary": "Phụ trách trọn front-end cho sản phẩm của khách hàng — từ thiết kế Figma đến production.",
+        "highlights": [
+          "Alter Result Fashion: web bán hàng thanh toán PayPal, đa tiền tệ và dashboard quản lý cho thương hiệu.",
+          "MBKC: hệ thống quản lý đơn hàng cho bếp đa thương hiệu, kết nối GrabFood, Baemin…",
+          "Thiết kế UI/UX trên Figma, dựng cấu trúc thư mục và code base, tích hợp API."
+        ]
+      },
+      "fptSoftware": {
+        "role": "Front-end Web Developer",
+        "type": "Thực tập",
+        "summary": "Xây dựng hệ thống FA Training Program cho giảng viên và học viên FPT Software Academy.",
+        "highlights": [
+          "Định nghĩa cấu trúc dự án và dựng code base.",
+          "Xây dựng khoảng 60% giao diện của ứng dụng."
+        ]
+      }
+    }
+  },
+  "projects": {
+    "eyebrow": "Dự án tiêu biểu",
+    "heading": "Những dự án mình tự hào",
+    "description": "Từ nền tảng doanh nghiệp, ứng dụng mobile đến sản phẩm Web3 — làm cùng đội nhóm và tự mình xây dựng.",
+    "links": {
+      "live": "Trang web",
+      "code": "Mã nguồn",
+      "appStore": "App Store",
+      "googlePlay": "Google Play"
+    },
+    "private": "Dự án nội bộ",
+    "dragHint": "Tiếp tục cuộn",
+    "items": {
+      "ims": {
+        "title": "IMS — Quản lý bảo hiểm",
+        "category": "Nền tảng doanh nghiệp",
+        "description": "Nền tảng bảo hiểm đa tenant dạng module, gồm cổng vận hành và cổng tự phục vụ cho khách hàng. Mình xây dựng các module kế toán, tuân thủ, IAM, đào tạo và bộ UI kit shadcn/ui dùng chung cho mọi ứng dụng.",
+        "role": "Front-end Developer — module nghiệp vụ & UI kit dùng chung",
+        "overview": "IMS là nền tảng quản lý bảo hiểm đa tenant dạng module, gồm cổng quản trị/vận hành và cổng tự phục vụ cho khách hàng. Cả hai ứng dụng được ghép từ các module nghiệp vụ dùng chung trong monorepo pnpm + Turborepo.",
+        "features": [
+          "Module Kế toán: remittance, cash item & cash application, báo cáo tuổi nợ và xuất PDF bảng kê.",
+          "Hợp đồng & Tuân thủ: nộp biểu mẫu, giấy phép và báo cáo chi phí.",
+          "Các module Vendor, IAM, Sản phẩm và Đào tạo (khoá học, bài học, ghi danh, theo dõi tiến độ).",
+          "Đóng góp chính cho UI kit shadcn/ui dùng chung: data table, bộ lọc, infinite select, tab, PDF viewer và export model cho mọi ứng dụng.",
+          "Phân quyền chi tiết hai lớp trên toàn bộ module.",
+          "Dựng cổng khách hàng bằng React Router 7 với Husky, commitlint và lint-staged."
+        ]
+      },
+      "eraKids": {
+        "title": "ERA Kids",
+        "category": "Ứng dụng mobile · iOS & Android",
+        "description": "Ứng dụng dạy kỹ năng sống cho trẻ 3–10 tuổi: bài học video, bài tập tương tác phản hồi tức thì, dashboard cho phụ huynh và giao diện theo chủ đề — kèm cổng web cho admin và giáo viên.",
+        "role": "Front-end Developer — ứng dụng mobile & cổng quản trị",
+        "overview": "ERA Kids là ứng dụng dạy kỹ năng sống cho trẻ 3–10 tuổi trên iOS và Android, do Viện Khoa học Giáo dục và Nghiên cứu Đào tạo phát hành, kèm cổng web cho admin và giáo viên.",
+        "features": [
+          "Bài tập phản hồi tức thì, bài học video và thư viện bài viết & FAQ.",
+          "Dashboard cho phụ huynh theo dõi tiến độ, tuỳ chỉnh avatar, giao diện theo chủ đề và mục yêu thích.",
+          "Luồng ticket hỗ trợ và tư vấn chuyên gia trên cả mobile và web.",
+          "Cải thiện bố cục tablet, phát video và thông báo nền trên iOS.",
+          "Cổng admin & giáo viên: dashboard, quản lý FAQ và bài tập, lịch học, trình soạn thảo Tiptap, xuất mã lớp và import người dùng."
+        ]
+      },
+      "metanodeApp": {
+        "title": "Metanode App",
+        "category": "Web3 · Đa nền tảng",
+        "description": "Hệ điều hành mini trên Windows và mobile với các ứng dụng con Wallet, DEX, Order, Profile — chuyển token, giao dịch spot & P2P, gọi món qua QR, tất cả kết nối smart contract.",
+        "role": "Front-end Developer — các ứng dụng Wallet, DEX, Order",
+        "overview": "Metanode App là ứng dụng đa nền tảng trên Windows và mobile, được thiết kế như một hệ điều hành mini. Các ứng dụng con giao tiếp với smart contract qua tầng native bằng postMessage.",
+        "features": [
+          "Wallet: quản lý nhiều ví, chuyển và nạp token, ký giao dịch, lịch sử giao dịch, nạp tiền bằng thẻ Visa.",
+          "DEX: giao dịch token với lệnh spot và P2P, biểu đồ, sổ lệnh và các loại lệnh nâng cao.",
+          "Order: khách quét QR xem menu, đặt và thanh toán; nhân viên xử lý đơn theo thời gian thực; quản lý theo dõi doanh thu và khuyến mãi.",
+          "Profile & Setting: tạo hoặc import tài khoản, danh tính số, sao lưu và quyền thiết bị.",
+          "Các ứng dụng khác: Deploy Token, Swap Token, ENS, P2P, Message…"
+        ]
+      },
+      "web3Ecommerce": {
+        "title": "Web3 E-commerce",
+        "category": "Web3 · Cửa hàng & CMS",
+        "description": "Hai ứng dụng web — cửa hàng cho khách và CMS quản lý sản phẩm, đơn hàng, nhà bán lẻ — tích hợp smart contract qua iframe postMessage.",
+        "role": "Front-end Developer",
+        "overview": "Hệ thống thương mại điện tử Web3 gồm hai ứng dụng web riêng biệt — cửa hàng cho khách và CMS quản trị. Cả hai tích hợp smart contract qua iframe postMessage để tương tác blockchain an toàn, đồng bộ.",
+        "features": [
+          "Web khách hàng: duyệt sản phẩm, xem chi tiết và mua hàng.",
+          "CMS quản trị: quản lý sản phẩm, người dùng, đơn hàng và nhà bán lẻ.",
+          "Tích hợp smart contract qua iframe postMessage cùng RESTful API."
+        ]
+      },
+      "fiAi": {
+        "title": "FI-AI Landing",
+        "category": "Landing page · 3D",
+        "description": "Landing page giới thiệu công ty với hiệu ứng 3D tương tác bằng Three.js.",
+        "role": "Front-end Developer",
+        "overview": "Landing page giới thiệu FI-AI với hiệu ứng 3D tương tác bằng Three.js.",
+        "features": [
+          "Cảnh 3D tương tác dựng bằng Three.js.",
+          "Bố cục landing responsive giới thiệu công ty.",
+          "Hoàn thành trong khoảng hai tháng (09 – 10/2024)."
+        ]
+      },
+      "alterResult": {
+        "title": "Alter Result Fashion",
+        "category": "Thương mại điện tử · Freelance",
+        "description": "Web bán thời trang với thanh toán PayPal, tích điểm và giá đa tiền tệ, kèm dashboard để thương hiệu quản lý sản phẩm, đơn hàng, mã giảm giá và thống kê.",
+        "role": "Front-end Developer (freelance) — từ Figma đến production",
+        "overview": "Alter Result Fashion giúp thương hiệu xây dựng hình ảnh, tiếp cận khách hàng và hỗ trợ mua sắm: web bán hàng cho người mua và ứng dụng quản lý cho thương hiệu.",
+        "features": [
+          "Khách và thành viên xem sản phẩm, thêm giỏ hàng và thanh toán PayPal.",
+          "Lịch sử đơn hàng, tích điểm và đánh giá đơn.",
+          "Giá đa tiền tệ theo từng quốc gia.",
+          "Dashboard thương hiệu: thông tin, sản phẩm, đơn hàng, mã giảm giá, đánh giá, tài khoản khách, cài đặt và thống kê.",
+          "Thiết kế UI/UX trên Figma, dựng cấu trúc thư mục và code base, tích hợp API và kiểm thử thủ công."
+        ]
+      },
+      "mbkc": {
+        "title": "MBKC",
+        "category": "Quản lý đơn hàng · Freelance",
+        "description": "Hệ thống quản lý đơn hàng cho mô hình bếp đa thương hiệu, hợp nhất đơn và sản phẩm từ các nền tảng giao đồ ăn như GrabFood, Baemin.",
+        "role": "Front-end Developer (freelance) — nhóm 5 người",
+        "overview": "MBKC phục vụ mô hình bếp đa thương hiệu: cung cấp không gian bếp cho các đơn vị kinh doanh ẩm thực và hợp nhất đơn hàng, sản phẩm từ các nền tảng giao đồ ăn như GrabFood, Baemin vào một hệ thống.",
+        "features": [
+          "Quản lý đơn hàng và sản phẩm tập trung thay vì thao tác riêng trên từng nền tảng.",
+          "Ứng dụng web quản lý cho bếp trung tâm và các thương hiệu.",
+          "Thiết kế UI/UX trên Figma, dựng code base, tích hợp API và viết tài liệu."
+        ]
+      },
+      "faTraining": {
+        "title": "FA Training Program",
+        "category": "Nền tảng giáo dục · Thực tập",
+        "description": "Nền tảng cho FPT Software Academy, nơi giảng viên quản lý lớp, giáo trình, tài liệu và học viên theo dõi lịch học.",
+        "role": "Front-end Developer (thực tập)",
+        "overview": "Nền tảng cho giảng viên và học viên FPT Software Academy. Giảng viên đăng lịch học, tạo lớp, chương trình đào tạo, giáo trình và chia sẻ tài liệu; học viên theo dõi lớp và môn học của mình.",
+        "features": [
+          "Quản lý lớp, chương trình đào tạo và giáo trình cho giảng viên.",
+          "Lịch học và tài liệu cho học viên.",
+          "Định nghĩa cấu trúc dự án, dựng code base và xây dựng khoảng 60% giao diện."
+        ]
+      }
+    },
+    "detail": {
+      "back": "Tất cả dự án",
+      "overview": "Tổng quan",
+      "role": "Vai trò",
+      "category": "Loại",
+      "year": "Năm",
+      "features": "Những gì mình làm",
+      "stack": "Công nghệ",
+      "links": "Liên kết",
+      "gallery": "Hình ảnh",
+      "galleryHint": "Ảnh chụp màn hình sẽ sớm cập nhật",
+      "next": "Dự án tiếp theo"
+    },
+    "viewProject": "Xem chi tiết"
+  },
+  "contact": {
+    "eyebrow": "Liên hệ",
+    "heading": "Cùng nhau tạo nên điều tuyệt vời",
+    "description": "Mình đang mở với các vị trí front-end và dự án thú vị. Cách nhanh nhất để liên hệ là qua email.",
+    "emailCta": "Gửi email cho mình",
+    "copy": "Sao chép email",
+    "copied": "Đã sao chép!",
+    "socials": "Tìm mình tại"
+  },
+  "footer": {
+    "rights": "Bảo lưu mọi quyền.",
+    "builtWith": "Xây dựng với Next.js, Tailwind CSS & GSAP",
+    "backToTop": "Lên đầu trang"
+  },
+  "cursor": {
+    "view": "Xem",
+    "next": "Tiếp",
+    "open": "Mở"
+  },
+  "notFound": {
+    "title": "Trang này đã trôi mất",
+    "description": "Trang bạn tìm không tồn tại.",
+    "back": "Về trang chủ"
+  }
+}

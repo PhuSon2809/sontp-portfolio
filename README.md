@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Trần Phú Sơn — Portfolio
 
-## Getting Started
+Personal portfolio of a Front-end Developer. Bilingual (EN / VI) one-page site with a sky-and-hills hero, scroll-driven GSAP animations, a custom cursor and a case-study page per project (`/[locale]/projects/[slug]`).
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS v4 · shadcn/ui (Radix) · GSAP (ScrollTrigger, SplitText) · Lenis
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev        # http://localhost:3000 → redirects to /en or /vi
+pnpm lint
+pnpm build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set `NEXT_PUBLIC_SITE_URL` once the site is deployed (used for canonical / Open Graph URLs).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/[locale]/        # root layout, home page, projects/[slug] detail pages, not-found
+├── proxy.ts             # redirects "/" to /en or /vi (cookie → Accept-Language → en)
+├── components/
+│   ├── common/          # reusable pieces: Logo, PillButton, SectionHeading, Marquee, ProjectCover, LanguageSwitcher, CustomCursor
+│   ├── layout/          # Header, Footer
+│   ├── providers/       # SmoothScrollProvider (Lenis + GSAP ticker)
+│   └── ui/              # shadcn/ui components
+├── containers/
+│   ├── home/            # page sections: hero, about, skills, experience, projects, contact
+│   └── project-detail/  # case-study page
+├── constants/           # data without text: experiences, projects, skills, socials, navigation, routes
+├── i18n/                # locale config, dictionaries (en.json / vi.json), getDictionary, provider
+├── hooks/               # useDictionary, useScrollTo, useMagnetic
+├── configs/             # site config, GSAP setup, fonts
+├── types/               # shared TypeScript types
+└── utils/               # cn, formatYearMonth, localizedPath
+```
 
-## Learn More
+## Editing content
 
-To learn more about Next.js, take a look at the following resources:
+- **Text** (both languages): `src/i18n/dictionaries/en.json` and `vi.json`. The build fails if `vi.json` is missing a key that `en.json` has.
+- **Experience / projects / skills data** (dates, tech, links, slugs): `src/constants/`.
+- **Project detail text** (overview, role, features) lives next to the card text under `projects.items.<id>` in the dictionaries.
+- **Project screenshots:** put the image in `public/images/projects/` and set `image` on the project in `src/constants/projects.ts`, e.g. `image: "/images/projects/ims.webp"`. Add more for the detail page gallery with `gallery: ["/images/projects/ims-1.webp", ...]`. Projects without images show generated gradient covers.
+- **Name, email, location:** `src/configs/site.config.ts`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Motion & accessibility
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All animations live inside `gsap.matchMedia()` and only run when the visitor has not asked for reduced motion; with `prefers-reduced-motion: reduce` content is shown statically and Lenis falls back to native wheel scrolling. The horizontal project scroll is desktop-only (≥ 1024px); smaller screens get a stacked grid.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The custom cursor only runs on devices with a fine pointer that can hover (mouse / trackpad) and without reduced motion; touch devices keep their normal behaviour. Add `data-cursor="view"` and `data-cursor-label="…"` to any element to show the label bubble over it.
