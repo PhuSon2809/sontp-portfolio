@@ -265,7 +265,6 @@
   },
   "footer": {
     "rights": "Bảo lưu mọi quyền.",
-    "builtWith": "Xây dựng với Next.js, Tailwind CSS & GSAP",
     "backToTop": "Lên đầu trang"
   },
   "cursor": {

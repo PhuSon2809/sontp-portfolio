@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, ChevronDown, MapPin } from "lucide-react";
+import Image from "next/image";
 import { useRef, type MouseEvent } from "react";
 
 import { PillButton } from "@/components/common/pill-button";
@@ -248,9 +249,14 @@ export function HeroSection() {
               <div data-depth="-0.5">
                 <div data-float className="glass-dark rounded-3xl p-4 text-white">
                   <div className="flex items-center gap-3">
-                    <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#d9f45a,#5fa4f2)] text-sm font-bold text-ink">
-                      {siteConfig.initials}
-                    </span>
+                    <Image
+                      src={siteConfig.avatar}
+                      alt={siteConfig.name}
+                      width={44}
+                      height={44}
+                      priority
+                      className="size-11 shrink-0 rounded-full object-cover ring-2 ring-lime"
+                    />
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold">{t.roleCard.title}</p>
                       <p className="truncate text-xs text-white/60">{t.roleCard.company}</p>
@@ -266,9 +272,9 @@ export function HeroSection() {
 
             <div data-card className="mr-10 w-[230px]">
               <div data-depth="-0.8">
-                <div data-float className="glass rounded-3xl p-5 text-white [text-shadow:0_1px_14px_rgba(16,42,92,0.35)]">
+                <div data-float className="glass-tint rounded-3xl p-5 text-white">
                   <p className="text-5xl font-semibold tracking-tight">{t.statCard.value}</p>
-                  <p className="mt-2 text-sm leading-snug text-white/85">{t.statCard.label}</p>
+                  <p className="mt-2 text-sm leading-snug font-medium text-white/90">{t.statCard.label}</p>
                 </div>
               </div>
             </div>

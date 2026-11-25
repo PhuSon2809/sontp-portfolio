@@ -1,17 +1,27 @@
 "use client";
 
-import { Sparkles } from "lucide-react";
+import { MapPin, Sparkles } from "lucide-react";
+import Image from "next/image";
 import { useRef } from "react";
 
 import { GlowBlobs } from "@/components/common/glow-blobs";
 import { gsap, MOTION_QUERIES, SplitText, useGSAP } from "@/configs/gsap.config";
+import { siteConfig } from "@/configs/site.config";
 import { SECTION_IDS } from "@/constants";
 import { useDictionary } from "@/hooks";
+
+/** "First sentence. The rest…" -> ["First sentence.", "The rest…"] */
+function splitLead(text: string): [string, string] {
+  const end = text.indexOf(". ");
+  if (end === -1) return [text, ""];
+  return [text.slice(0, end + 1), text.slice(end + 2)];
+}
 
 export function AboutSection() {
   const { dict } = useDictionary();
   const root = useRef<HTMLElement>(null);
   const t = dict.about;
+  const [lead, rest] = splitLead(t.statement);
 
   useGSAP(
     () => {
@@ -19,29 +29,62 @@ export function AboutSection() {
       const mm = gsap.matchMedia();
 
       mm.add(MOTION_QUERIES.motion, () => {
-        // Words light up one by one as the paragraph scrolls through the view.
-        const split = SplitText.create(q("[data-statement]"), { type: "words" });
+        const trigger = { trigger: q("[data-copy]"), start: "top 78%" };
+
+        gsap.from(q("[data-eyebrow]"), { autoAlpha: 0, x: -20, scrollTrigger: trigger });
+
+        // Lead sentence: each line slides up out of a mask, then stays fully readable.
+        const leadSplit = SplitText.create(q("[data-lead]"), {
+          type: "lines",
+          mask: "lines",
+          autoSplit: true,
+          onSplit: (self) =>
+            gsap.from(self.lines, {
+              yPercent: 105,
+              duration: 1.2,
+              stagger: 0.09,
+              ease: "expo.out",
+              scrollTrigger: trigger,
+            }),
+        });
+
+        gsap.from(q("[data-rest], [data-goal]"), {
+          autoAlpha: 0,
+          y: 24,
+          duration: 1,
+          stagger: 0.12,
+          delay: 0.35,
+          scrollTrigger: trigger,
+        });
+
+        // Photo: the frame wipes open, the picture settles from a zoom.
+        const photo = gsap.timeline({ scrollTrigger: { trigger: q("[data-photo]"), start: "top 80%" } });
+        photo
+          .fromTo(
+            q("[data-photo-clip]"),
+            { clipPath: "inset(100% 0% 0% 0% round 1.75rem)" },
+            { clipPath: "inset(0% 0% 0% 0% round 1.75rem)", duration: 1.4, ease: "expo.inOut" },
+          )
+          .from(q("[data-photo-img]"), { scale: 1.3, duration: 1.8, ease: "expo.out" }, 0.2)
+          .from(q("[data-badge]"), {
+            autoAlpha: 0,
+            y: 30,
+            scale: 0.9,
+            duration: 0.9,
+            stagger: 0.12,
+            ease: "back.out(1.6)",
+          }, 0.8);
+
+        // Gentle parallax while scrolling past.
         gsap.fromTo(
-          split.words,
-          { opacity: 0.12 },
+          q("[data-photo-parallax]"),
+          { yPercent: -6 },
           {
-            opacity: 1,
+            yPercent: 6,
             ease: "none",
-            stagger: 0.05,
-            scrollTrigger: {
-              trigger: q("[data-statement]"),
-              start: "top 80%",
-              end: "bottom 45%",
-              scrub: true,
-            },
+            scrollTrigger: { trigger: q("[data-photo]"), start: "top bottom", end: "bottom top", scrub: true },
           },
         );
-
-        gsap.from(q("[data-eyebrow]"), {
-          autoAlpha: 0,
-          x: -20,
-          scrollTrigger: { trigger: root.current, start: "top 75%" },
-        });
 
         gsap.from(q("[data-stat]"), {
           y: 60,
@@ -52,8 +95,7 @@ export function AboutSection() {
           scrollTrigger: { trigger: q("[data-stats]"), start: "top 85%" },
         });
 
-        // Count the numbers up from zero.
-        // Write into React's own text node so later re-renders stay in sync.
+        // Count the numbers up from zero, writing into React's own text node.
         q("[data-count]").forEach((el) => {
           const node = el.firstChild;
           if (!node) return;
@@ -70,13 +112,7 @@ export function AboutSection() {
           });
         });
 
-        gsap.from(q("[data-goal]"), {
-          autoAlpha: 0,
-          y: 30,
-          scrollTrigger: { trigger: q("[data-goal]"), start: "top 90%" },
-        });
-
-        return () => split.revert();
+        return () => leadSplit.revert();
       });
     },
     { scope: root, dependencies: [t.statement], revertOnUpdate: true },
@@ -86,29 +122,89 @@ export function AboutSection() {
     <section ref={root} id={SECTION_IDS.about} className="relative isolate overflow-hidden bg-mist py-24 sm:py-32">
       <GlowBlobs
         blobs={[
-          { className: "-right-[10%] bottom-[5%] size-[34rem]", color: "#5fa4f2", opacity: 0.6, duration: 26 },
-          { className: "bottom-[-10%] left-[5%] size-[26rem]", color: "#d9f45a", opacity: 0.65, duration: 20, delay: -6 },
-          { className: "top-[45%] left-[40%] size-[22rem]", color: "#67e8f9", opacity: 0.3, duration: 30, delay: -12 },
+          { className: "top-[5%] -left-[10%] size-[32rem]", color: "#5fa4f2", opacity: 0.55, duration: 26 },
+          { className: "bottom-[12%] right-[5%] size-[26rem]", color: "#d9f45a", opacity: 0.6, duration: 20, delay: -6 },
+          { className: "top-[40%] left-[30%] size-[22rem]", color: "#67e8f9", opacity: 0.3, duration: 30, delay: -12 },
         ]}
       />
+
       <div className="container-page">
-        <span
-          data-eyebrow
-          className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-sky-deep uppercase"
-        >
-          <span className="size-1.5 rounded-full bg-sky-deep" />
-          {t.eyebrow}
-        </span>
+        <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+          {/* ---------- Photo ---------- */}
+          <div data-photo className="relative mx-auto w-full max-w-md lg:max-w-none">
+            <div className="glass-light rounded-[2.25rem] p-2.5">
+              <div data-photo-clip className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-sky-soft">
+                <div data-photo-parallax className="absolute -inset-y-[8%] inset-x-0">
+                  <div data-photo-img className="relative size-full">
+                    <Image
+                      src={siteConfig.portrait}
+                      alt={siteConfig.name}
+                      fill
+                      sizes="(min-width: 1024px) 34vw, (min-width: 640px) 28rem, 90vw"
+                      className="object-cover object-[50%_30%]"
+                    />
+                  </div>
+                </div>
+                {/* soft fade so the badges read on top of the photo */}
+                <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/40 to-transparent" />
+              </div>
+            </div>
 
-        <p
-          key={t.statement}
-          data-statement
-          className="mt-8 max-w-5xl text-[1.7rem] leading-[1.25] font-medium tracking-[-0.02em] text-ink sm:text-4xl lg:text-5xl"
-        >
-          {t.statement}
-        </p>
+            <div
+              data-badge
+              className="glass-light absolute -bottom-5 left-4 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold text-ink sm:-left-5"
+            >
+              <span className="relative flex size-2">
+                <span className="absolute inset-0 animate-ping rounded-full bg-lime-strong opacity-75" />
+                <span className="relative size-2 rounded-full bg-lime-strong" />
+              </span>
+              {dict.hero.badge}
+            </div>
+            <div
+              data-badge
+              className="glass-tint absolute top-6 right-4 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium text-white sm:-right-5"
+            >
+              <MapPin className="size-3.5 text-lime" />
+              {dict.hero.roleCard.location}
+            </div>
+          </div>
 
-        <div data-stats className="mt-16 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {/* ---------- Copy ---------- */}
+          <div data-copy>
+            <span
+              data-eyebrow
+              className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-sky-deep uppercase"
+            >
+              <span className="size-1.5 rounded-full bg-sky-deep" />
+              {t.eyebrow}
+            </span>
+
+            <p
+              key={lead}
+              data-lead
+              className="mt-6 text-[1.75rem] leading-[1.2] font-semibold tracking-[-0.03em] text-balance text-ink sm:text-4xl lg:text-[2.75rem]"
+            >
+              {lead}
+            </p>
+
+            {rest && (
+              <p data-rest className="mt-6 max-w-2xl text-base leading-relaxed text-ink/65 sm:text-lg">
+                {rest}
+              </p>
+            )}
+
+            <p
+              data-goal
+              className="mt-8 inline-flex items-center gap-3 rounded-full bg-lime px-5 py-3 text-sm font-semibold text-ink"
+            >
+              <Sparkles className="size-4" />
+              {t.goal}
+            </p>
+          </div>
+        </div>
+
+        {/* ---------- Stats ---------- */}
+        <div data-stats className="mt-20 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-24 lg:grid-cols-4">
           {t.stats.map((stat) => (
             <div
               key={stat.label}
@@ -119,21 +215,14 @@ export function AboutSection() {
                 <span data-count={stat.value}>{stat.value}</span>
                 {stat.suffix}
               </p>
-              <p className="mt-3 text-sm text-ink/60">
-                {stat.label}
-              </p>
-              <span aria-hidden className="absolute -right-6 -bottom-6 size-24 rounded-full bg-lime/0 blur-2xl transition-colors duration-500 group-hover:bg-lime/60" />
+              <p className="mt-3 text-sm text-ink/60">{stat.label}</p>
+              <span
+                aria-hidden
+                className="absolute -right-6 -bottom-6 size-24 rounded-full bg-lime/0 blur-2xl transition-colors duration-500 group-hover:bg-lime/60"
+              />
             </div>
           ))}
         </div>
-
-        <p
-          data-goal
-          className="mt-10 inline-flex items-center gap-3 rounded-full bg-lime px-5 py-3 text-sm font-semibold text-ink"
-        >
-          <Sparkles className="size-4" />
-          {t.goal}
-        </p>
       </div>
     </section>
   );

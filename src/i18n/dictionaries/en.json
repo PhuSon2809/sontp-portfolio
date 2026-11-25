@@ -265,7 +265,6 @@
   },
   "footer": {
     "rights": "All rights reserved.",
-    "builtWith": "Built with Next.js, Tailwind CSS & GSAP",
     "backToTop": "Back to top"
   },
   "cursor": {

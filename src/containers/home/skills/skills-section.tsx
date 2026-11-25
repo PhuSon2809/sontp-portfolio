@@ -48,7 +48,7 @@ export function SkillsSection() {
   );
 
   return (
-    <section ref={root} id={SECTION_IDS.skills} className="relative overflow-hidden bg-mist pb-24 sm:pb-32">
+    <section ref={root} id={SECTION_IDS.skills} className="relative overflow-x-clip bg-mist pt-12 pb-24 sm:pt-16 sm:pb-32">
       {/* marquee band */}
       <div className="-mx-[5%] w-[110%] -rotate-2 border-y border-ink/10 bg-ink py-5 sm:py-7">
         <Marquee

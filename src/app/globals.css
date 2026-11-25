@@ -201,6 +201,21 @@
   }
 }
 
+/* Blue-tinted glass: keeps white text readable even over white clouds. */
+@utility glass-tint {
+  background: linear-gradient(135deg, rgb(42 109 224 / 0.62) 0%, rgb(95 164 242 / 0.3) 100%);
+  border: 1px solid rgb(255 255 255 / 0.5);
+  box-shadow:
+    0 12px 40px -12px rgb(16 42 92 / 0.5),
+    inset 0 1px 0 rgb(255 255 255 / 0.6);
+  backdrop-filter: blur(22px) saturate(1.6);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  @media (width < 40rem) {
+    backdrop-filter: blur(12px) saturate(1.4);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  }
+}
+
 @utility glass-light {
   background: linear-gradient(135deg, rgb(255 255 255 / 0.78) 0%, rgb(255 255 255 / 0.42) 100%);
   border: 1px solid rgb(255 255 255 / 0.95);
