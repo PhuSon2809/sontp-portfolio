@@ -25,23 +25,33 @@ export function SkillsSection() {
       const q = gsap.utils.selector(root);
       const mm = gsap.matchMedia();
       mm.add(MOTION_QUERIES.motion, () => {
-        gsap.from(q("[data-group]"), {
-          y: 50,
-          autoAlpha: 0,
-          duration: 1,
-          stagger: 0.08,
-          ease: "expo.out",
-          scrollTrigger: { trigger: q("[data-groups]"), start: "top 85%" },
-        });
-        gsap.from(q("[data-chip]"), {
-          scale: 0.6,
-          autoAlpha: 0,
-          duration: 0.6,
-          stagger: 0.015,
-          ease: "back.out(2)",
-          delay: 0.3,
-          scrollTrigger: { trigger: q("[data-groups]"), start: "top 85%" },
-        });
+        // fromTo, not from: the cards have a CSS transform transition (hover lift), so on a re-run
+        // (Strict Mode, HMR) `from` could read a mid-transition offset and keep it as the end value.
+        gsap.fromTo(
+          q("[data-group]"),
+          { y: 50, autoAlpha: 0 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 1,
+            stagger: 0.08,
+            ease: "expo.out",
+            scrollTrigger: { trigger: q("[data-groups]"), start: "top 85%" },
+          },
+        );
+        gsap.fromTo(
+          q("[data-chip]"),
+          { scale: 0.6, autoAlpha: 0 },
+          {
+            scale: 1,
+            autoAlpha: 1,
+            duration: 0.6,
+            stagger: 0.015,
+            ease: "back.out(2)",
+            delay: 0.3,
+            scrollTrigger: { trigger: q("[data-groups]"), start: "top 85%" },
+          },
+        );
       });
     },
     { scope: root },
