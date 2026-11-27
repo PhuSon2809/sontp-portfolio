@@ -37,6 +37,11 @@
     "eyebrow": "Về mình",
     "statement": "Mình xây dựng các web app quy mô lớn và trải nghiệm mobile chỉn chu — từ monorepo dạng module, bộ UI kit dùng chung đến những ứng dụng React Native giàu video và hiệu ứng. Mình coi trọng code sạch, dễ bảo trì, trải nghiệm mượt mà và sự phối hợp chặt chẽ với designer và đội back-end.",
     "goal": "Mục tiêu tiếp theo: phát triển lên vai trò front-end lead.",
+    "certifications": {
+      "title": "Chứng chỉ",
+      "platform": "Coursera Specialization",
+      "verify": "Xác minh"
+    },
     "stats": [
       {
         "value": 3,

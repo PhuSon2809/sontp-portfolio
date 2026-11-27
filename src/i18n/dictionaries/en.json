@@ -37,6 +37,11 @@
     "eyebrow": "About me",
     "statement": "I build large-scale web apps and polished mobile experiences — from modular monorepos and shared UI kits to animated, video-rich React Native apps. I care about clean, maintainable code, smooth user experiences and close collaboration with designers and back-end teams.",
     "goal": "Next goal: growing into a front-end lead role.",
+    "certifications": {
+      "title": "Certifications",
+      "platform": "Coursera Specialization",
+      "verify": "Verify"
+    },
     "stats": [
       {
         "value": 3,

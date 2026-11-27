@@ -49,6 +49,15 @@ export type Project = {
   featured?: boolean;
 };
 
+export type Certification = {
+  id: string;
+  title: string;
+  issuer: string;
+  year: string;
+  /** Public verification page. */
+  href: string;
+};
+
 export type SkillGroupId = keyof Dictionary["skills"]["groups"];
 
 export type SkillGroup = {

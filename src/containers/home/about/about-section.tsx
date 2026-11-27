@@ -1,13 +1,13 @@
 "use client";
 
-import { MapPin, Sparkles } from "lucide-react";
+import { ArrowUpRight, Award, MapPin, Sparkles } from "lucide-react";
 import Image from "next/image";
 import { useRef } from "react";
 
 import { GlowBlobs } from "@/components/common/glow-blobs";
 import { gsap, MOTION_QUERIES, SplitText, useGSAP } from "@/configs/gsap.config";
 import { siteConfig } from "@/configs/site.config";
-import { SECTION_IDS } from "@/constants";
+import { CERTIFICATIONS, SECTION_IDS } from "@/constants";
 import { useDictionary } from "@/hooks";
 
 /** "First sentence. The rest…" -> ["First sentence.", "The rest…"] */
@@ -86,14 +86,33 @@ export function AboutSection() {
           },
         );
 
-        gsap.from(q("[data-stat]"), {
-          y: 60,
-          autoAlpha: 0,
-          duration: 1.1,
-          stagger: 0.1,
-          ease: "expo.out",
-          scrollTrigger: { trigger: q("[data-stats]"), start: "top 85%" },
-        });
+        // Stat and certificate cards have a CSS transform transition for hover, so use fromTo:
+        // with `from`, a re-run (Strict Mode, locale switch) could lock a mid-transition offset in.
+        gsap.fromTo(
+          q("[data-stat]"),
+          { y: 60, autoAlpha: 0 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 1.1,
+            stagger: 0.1,
+            ease: "expo.out",
+            scrollTrigger: { trigger: q("[data-stats]"), start: "top 85%" },
+          },
+        );
+
+        gsap.fromTo(
+          q("[data-cert]"),
+          { y: 40, autoAlpha: 0 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 1,
+            stagger: 0.08,
+            ease: "expo.out",
+            scrollTrigger: { trigger: q("[data-certs]"), start: "top 88%" },
+          },
+        );
 
         // Count the numbers up from zero, writing into React's own text node.
         q("[data-count]").forEach((el) => {
@@ -222,6 +241,36 @@ export function AboutSection() {
               />
             </div>
           ))}
+        </div>
+
+        {/* ---------- Certifications ---------- */}
+        <div data-certs className="mt-16 lg:mt-20">
+          <h3 className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-ink/50 uppercase">
+            <Award className="size-4 text-sky-deep" />
+            {t.certifications.title}
+          </h3>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+            {CERTIFICATIONS.map((cert) => (
+              <li key={cert.id} data-cert>
+                <a
+                  href={cert.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group glass-light flex h-full flex-col rounded-3xl p-5 transition-transform duration-500 hover:-translate-y-1 sm:p-6"
+                >
+                  <span className="font-mono text-[0.68rem] tracking-[0.14em] text-ink/45 uppercase">
+                    {t.certifications.platform} · {cert.year}
+                  </span>
+                  <span className="mt-3 text-base leading-snug font-semibold text-balance text-ink">{cert.title}</span>
+                  <span className="mt-1 text-sm text-ink/60">{cert.issuer}</span>
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-sky-deep">
+                    {t.certifications.verify}
+                    <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
