@@ -162,6 +162,20 @@
           "Cổng admin & giáo viên: dashboard, quản lý FAQ và bài tập, lịch học, trình soạn thảo Tiptap, xuất mã lớp và import người dùng."
         ]
       },
+      "artifyDesign": {
+        "title": "Artify Design",
+        "category": "Website studio · Portfolio",
+        "description": "Website portfolio chung cho Artify Design, một creative team tại TP. Hồ Chí Minh — gom những work tốt nhất từ Behance của bốn designer thành một website editorial, sẵn sàng gửi khách hàng.",
+        "role": "Front-end Developer — tự xây dựng toàn bộ",
+        "overview": "Work của Artify Design nằm rải rác trên bốn profile Behance cá nhân, mỗi người trình bày một kiểu. Website audit toàn bộ project, chọn lọc những work mạnh nhất và giới thiệu cả team như một studio thống nhất, với bố cục tối giản, phong cách editorial để gửi khách hàng.",
+        "features": [
+          "Audit 4 profile Behance thành dữ liệu JSON có cấu trúc: 36 project, 11 project được chọn làm selected work, mỗi project có ảnh hero và ảnh phụ.",
+          "Trang cover với lưới ảnh project tự xáo trộn mỗi lần truy cập.",
+          "Lưới work có tìm kiếm không phân biệt dấu tiếng Việt, lọc theo năng lực và tải thêm theo trang.",
+          "Trang chi tiết project với bố cục grid và column, lightbox phóng to đến 400%, kéo để di chuyển và điều hướng bằng bàn phím.",
+          "Trang riêng cho từng designer kèm project của họ, hỗ trợ giao diện sáng và tối."
+        ]
+      },
       "metanodeApp": {
         "title": "Metanode App",
         "category": "Web3 · Đa nền tảng",

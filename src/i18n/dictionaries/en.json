@@ -162,6 +162,20 @@
           "Admin & teacher portal: dashboard, FAQ and exercise management, lesson schedules, a Tiptap rich-text editor, class-code export and user import."
         ]
       },
+      "artifyDesign": {
+        "title": "Artify Design",
+        "category": "Studio website · Portfolio",
+        "description": "A shared portfolio website for Artify Design, a creative team in Ho Chi Minh City — the best work from four designers' Behance profiles, curated into one editorial, client-ready site.",
+        "role": "Front-end Developer — solo build",
+        "overview": "Artify Design's work was scattered across four personal Behance profiles, each presented differently. The site audits every project, curates the strongest ones and presents the team as one studio in a minimal, editorial layout made to send to clients.",
+        "features": [
+          "Audited 4 Behance profiles into structured JSON data: 36 projects, 11 curated as selected work, each with a hero and supporting images.",
+          "Cover with a project mosaic that reshuffles on every visit.",
+          "Works grid with Vietnamese accent-insensitive search, capability filters and load-more paging.",
+          "Project pages with grid and column layouts and a lightbox with up to 400% zoom, drag-to-pan and keyboard navigation.",
+          "Team pages for each designer with their projects, plus light and dark themes."
+        ]
+      },
       "metanodeApp": {
         "title": "Metanode App",
         "category": "Web3 · Cross-platform",
