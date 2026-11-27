@@ -51,7 +51,8 @@ export default async function LocaleLayout({
       lang={locale}
       className={cn(fontSans.variable, fontMono.variable, "antialiased")}
     >
-      <body className="min-h-dvh overflow-x-clip bg-background font-sans text-foreground">
+      {/* Browser extensions (Grammarly, ColorZilla…) add attributes to <body> before React hydrates. */}
+      <body className="min-h-dvh overflow-x-clip bg-background font-sans text-foreground" suppressHydrationWarning>
         <noscript>
           <style>{".js-reveal{visibility:visible!important}"}</style>
         </noscript>

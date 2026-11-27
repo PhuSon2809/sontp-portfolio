@@ -99,14 +99,20 @@ export function ProjectDetailContainer({ slug }: { slug: string }) {
           });
         });
 
-        gsap.from(q("[data-chip]"), {
-          scale: 0.6,
-          autoAlpha: 0,
-          duration: 0.6,
-          stagger: 0.04,
-          ease: "back.out(2)",
-          scrollTrigger: { trigger: q("[data-stack]"), start: "top 85%" },
-        });
+        // fromTo, not from: the chips' CSS transform transition can still hold a mid-way scale when
+        // this re-runs (Strict Mode, locale switch), and `from` would then lock that in as the end value.
+        gsap.fromTo(
+          q("[data-chip]"),
+          { scale: 0.6, autoAlpha: 0 },
+          {
+            scale: 1,
+            autoAlpha: 1,
+            duration: 0.6,
+            stagger: 0.04,
+            ease: "back.out(2)",
+            scrollTrigger: { trigger: q("[data-stack]"), start: "top 85%" },
+          },
+        );
 
         q("[data-shot]").forEach((shot, i) => {
           gsap.fromTo(
@@ -275,7 +281,7 @@ export function ProjectDetailContainer({ slug }: { slug: string }) {
                 <li
                   key={tech}
                   data-chip
-                  className="glass-light rounded-full px-5 py-3 text-base font-medium text-ink transition-transform duration-300 hover:-translate-y-0.5 sm:text-lg"
+                  className="glass-light rounded-full px-4 py-2 text-sm font-medium text-ink transition-transform duration-300 hover:-translate-y-0.5 sm:text-base"
                 >
                   {tech}
                 </li>
@@ -287,16 +293,26 @@ export function ProjectDetailContainer({ slug }: { slug: string }) {
           <section className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:gap-16">
             <SectionLabel index="04">{t.detail.gallery}</SectionLabel>
             <div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {shots
-                  ? shots.map((src, i) => (
-                      <div key={src} data-shot className="glass-light relative aspect-[4/3] overflow-hidden rounded-3xl p-2">
-                        <div className="relative size-full overflow-hidden rounded-[1.25rem]">
-                          <Image src={src} alt={`${item.title} ${i + 1}`} fill sizes="(min-width: 640px) 40vw, 90vw" className="object-cover" />
-                        </div>
-                      </div>
-                    ))
-                  : [0, 1].map((i) => (
+              {shots ? (
+                // Masonry columns so each screenshot keeps its own aspect ratio (phone, tablet or desktop).
+                <div className="gap-4 sm:columns-2">
+                  {shots.map((src, i) => (
+                    <div key={src} data-shot className="glass-light mb-4 break-inside-avoid overflow-hidden rounded-3xl p-2">
+                      <Image
+                        src={src}
+                        alt={`${item.title} ${i + 1}`}
+                        width={0}
+                        height={0}
+                        sizes="(min-width: 640px) 40vw, 90vw"
+                        className="h-auto w-full rounded-[1.25rem]"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {[0, 1].map((i) => (
                       <div key={i} data-shot className="glass-light rounded-[1.75rem] p-2">
                         <ProjectCover
                           project={{ ...project, palette: i ? [project.palette[1], project.palette[0]] : project.palette }}
@@ -305,9 +321,9 @@ export function ProjectDetailContainer({ slug }: { slug: string }) {
                         />
                       </div>
                     ))}
-              </div>
-              {!shots && (
-                <p className="mt-4 font-mono text-xs tracking-[0.15em] text-ink/40 uppercase">{t.detail.galleryHint}</p>
+                  </div>
+                  <p className="mt-4 font-mono text-xs tracking-[0.15em] text-ink/40 uppercase">{t.detail.galleryHint}</p>
+                </>
               )}
             </div>
           </section>
