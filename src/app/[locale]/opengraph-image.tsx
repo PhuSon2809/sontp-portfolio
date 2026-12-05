@@ -20,15 +20,25 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-// Full-charset TTFs (Latin + Vietnamese in one file per weight): split subsets
-// made the renderer borrow accents from the wrong weight.
-// Literal paths so the build can trace and bundle exactly these files.
-const [portrait, medium, extraBold] = await Promise.all([
-  readFile(join(process.cwd(), "src/assets/og/portrait.jpg")),
-  readFile(join(process.cwd(), "node_modules/@expo-google-fonts/be-vietnam-pro/500Medium/BeVietnamPro_500Medium.ttf")),
-  readFile(join(process.cwd(), "node_modules/@expo-google-fonts/be-vietnam-pro/800ExtraBold/BeVietnamPro_800ExtraBold.ttf")),
-]);
-const portraitSrc = `data:image/jpeg;base64,${portrait.toString("base64")}`;
+/**
+ * Read the portrait and fonts only when the image is actually drawn.
+ * Pages import this module for its alt/size metadata (e.g. when a crawler
+ * gets a fresh render); reading files at import time made those renders fail.
+ * Fonts are full-charset TTFs (Latin + Vietnamese) kept in the repo, so there
+ * is no node_modules symlink to resolve on the server.
+ */
+async function loadAssets() {
+  // Cached (base64 strings are serializable) so the image is prerendered at
+  // build time instead of being redrawn on every request.
+  "use cache";
+  const files = await Promise.all([
+    readFile(join(process.cwd(), "src/assets/og/portrait.jpg")),
+    readFile(join(process.cwd(), "src/assets/og/fonts/BeVietnamPro_500Medium.ttf")),
+    readFile(join(process.cwd(), "src/assets/og/fonts/BeVietnamPro_800ExtraBold.ttf")),
+  ]);
+  return files.map((file) => file.toString("base64"));
+}
+
 const domain = new URL(siteConfig.url).host;
 
 const STACK = ["React", "React Native", "TypeScript", "Next.js"];
@@ -65,6 +75,9 @@ function Cloud(style: Record<string, number>) {
 }
 
 export default async function OpengraphImage() {
+  const [portrait, medium, extraBold] = await loadAssets();
+  const portraitSrc = `data:image/jpeg;base64,${portrait}`;
+
   return new ImageResponse(
     (
       <div
@@ -230,8 +243,8 @@ export default async function OpengraphImage() {
     {
       ...size,
       fonts: [
-        { name: "Be Vietnam Pro", data: medium, weight: 500, style: "normal" },
-        { name: "Be Vietnam Pro", data: extraBold, weight: 800, style: "normal" },
+        { name: "Be Vietnam Pro", data: Buffer.from(medium, "base64"), weight: 500, style: "normal" },
+        { name: "Be Vietnam Pro", data: Buffer.from(extraBold, "base64"), weight: 800, style: "normal" },
       ],
     },
   );
