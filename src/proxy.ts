@@ -8,16 +8,14 @@ import {
   type Locale,
 } from "@/i18n/config";
 
+/**
+ * English unless the visitor has picked a language with the switcher before
+ * (remembered in a cookie). The browser's language is deliberately ignored so
+ * every first visit — recruiters included — lands on the English site.
+ */
 function detectLocale(request: NextRequest): Locale {
   const saved = request.cookies.get(LOCALE_COOKIE)?.value;
-  if (saved && hasLocale(saved)) return saved;
-
-  // e.g. "vi-VN,vi;q=0.9,en;q=0.8" -> ["vi", "vi", "en"]
-  const preferred = (request.headers.get("accept-language") ?? "")
-    .split(",")
-    .map((part) => part.split(";")[0].trim().slice(0, 2).toLowerCase());
-
-  return preferred.find(hasLocale) ?? defaultLocale;
+  return saved && hasLocale(saved) ? saved : defaultLocale;
 }
 
 export function proxy(request: NextRequest) {

@@ -8,6 +8,14 @@ export const siteConfig = {
   /** Photos under /public. */
   portrait: "/images/profile.jpg",
   avatar: "/images/avatar.jpg",
-  /** Set NEXT_PUBLIC_SITE_URL once the site is deployed. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /**
+   * Absolute origin used for canonical URLs and link previews (Open Graph).
+   * Order: NEXT_PUBLIC_SITE_URL (set it when you add a custom domain) →
+   * the production domain Vercel exposes at build time → localhost.
+   */
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"),
 } as const;

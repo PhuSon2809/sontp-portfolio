@@ -7,6 +7,7 @@ import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provi
 import { fontMono, fontSans } from "@/configs/fonts";
 import { siteConfig } from "@/configs/site.config";
 import { locales } from "@/i18n/config";
+import en from "@/i18n/dictionaries/en.json";
 import { DictionaryProvider } from "@/i18n/dictionary-provider";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { cn } from "@/utils";
@@ -27,12 +28,21 @@ export async function generateMetadata(): Promise<Metadata> {
       canonical: `/${locale}`,
       languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),
     },
+    authors: [{ name: siteConfig.name }],
+    // The preview image itself comes from ./opengraph-image.tsx.
+    // Link previews stay in English for every locale.
     openGraph: {
       type: "website",
-      title: dict.meta.title,
-      description: dict.meta.description,
+      url: `/${locale}`,
+      title: en.meta.title,
+      description: en.meta.description,
       locale: locale === "vi" ? "vi_VN" : "en_US",
       siteName: siteConfig.name,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: en.meta.title,
+      description: en.meta.description,
     },
   };
 }
