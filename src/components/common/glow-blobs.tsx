@@ -29,7 +29,7 @@ export function GlowBlobs({ blobs, className }: GlowBlobsProps) {
         <span
           key={i}
           className={cn(
-            "absolute rounded-full blur-[90px] will-change-transform motion-safe:animate-blob",
+            "absolute rounded-full blur-[56px] will-change-transform motion-safe:animate-blob",
             blob.className,
           )}
           style={

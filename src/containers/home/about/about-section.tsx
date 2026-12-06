@@ -151,7 +151,7 @@ export function AboutSection() {
         <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
           {/* ---------- Photo ---------- */}
           <div data-photo className="relative mx-auto w-full max-w-md lg:max-w-none">
-            <div className="glass-light rounded-[2.25rem] p-2.5">
+            <div className="glass-frame rounded-[2.25rem] p-3">
               <div data-photo-clip className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-sky-soft">
                 <div data-photo-parallax className="absolute -inset-y-[8%] inset-x-0">
                   <div data-photo-img className="relative size-full">

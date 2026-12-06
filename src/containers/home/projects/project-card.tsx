@@ -28,7 +28,7 @@ export function ProjectCard({ project, index, t, href, cursorLabel, className }:
       data-cursor="view"
       data-cursor-label={cursorLabel}
       className={cn(
-        "group glass-light relative flex flex-col overflow-hidden rounded-[2rem] p-3",
+        "group glass-frame relative flex flex-col overflow-hidden rounded-[2rem] p-3",
         className,
       )}
     >

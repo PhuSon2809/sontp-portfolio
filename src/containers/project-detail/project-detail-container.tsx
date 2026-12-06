@@ -202,9 +202,11 @@ export function ProjectDetailContainer({ slug }: { slug: string }) {
 
       {/* ---------- Cover ---------- */}
       <div className="container-page relative z-10 -mt-28 sm:-mt-40">
-        <div data-cover className="overflow-hidden rounded-[2rem] shadow-[0_40px_100px_-40px_rgba(16,42,92,0.6)]">
-          <div data-cover-inner>
-            <ProjectCover project={project} title={item.title} className="aspect-[16/10] sm:aspect-[16/8]" sizes="100vw" />
+        <div className="glass-frame rounded-[2.5rem] p-2 sm:p-3">
+          <div data-cover className="overflow-hidden rounded-[2rem]">
+            <div data-cover-inner>
+              <ProjectCover project={project} title={item.title} className="aspect-[16/10] sm:aspect-[16/8]" sizes="100vw" />
+            </div>
           </div>
         </div>
       </div>
@@ -297,14 +299,14 @@ export function ProjectDetailContainer({ slug }: { slug: string }) {
                 // Masonry columns so each screenshot keeps its own aspect ratio (phone, tablet or desktop).
                 <div className="gap-4 sm:columns-2">
                   {shots.map((src, i) => (
-                    <div key={src} data-shot className="glass-light mb-4 break-inside-avoid overflow-hidden rounded-3xl p-2">
+                    <div key={src} data-shot className="glass-frame mb-4 break-inside-avoid overflow-hidden rounded-[2.25rem] p-2">
                       <Image
                         src={src}
                         alt={`${item.title} ${i + 1}`}
                         width={0}
                         height={0}
                         sizes="(min-width: 640px) 40vw, 90vw"
-                        className="h-auto w-full rounded-[1.25rem]"
+                        className="h-auto w-full rounded-[1.75rem]"
                       />
                     </div>
                   ))}
@@ -313,11 +315,11 @@ export function ProjectDetailContainer({ slug }: { slug: string }) {
                 <>
                   <div className="grid gap-4 sm:grid-cols-2">
                     {[0, 1].map((i) => (
-                      <div key={i} data-shot className="glass-light rounded-[1.75rem] p-2">
+                      <div key={i} data-shot className="glass-frame rounded-[2.25rem] p-2">
                         <ProjectCover
                           project={{ ...project, palette: i ? [project.palette[1], project.palette[0]] : project.palette }}
                           title={item.title}
-                          className="aspect-[4/3] rounded-3xl"
+                          className="aspect-[4/3] rounded-[1.75rem]"
                         />
                       </div>
                     ))}

@@ -6,8 +6,8 @@ export const siteConfig = {
   email: "tranphuson2809@gmail.com",
   location: "Ho Chi Minh City, Vietnam",
   /** Photos under /public. */
-  portrait: "/images/profile.jpg",
-  avatar: "/images/avatar.jpg",
+  portrait: "/images/portrait-half.jpg",
+  avatar: "/images/avatar-sea.jpg",
   /**
    * Absolute origin used for canonical URLs and link previews (Open Graph).
    * Order: NEXT_PUBLIC_SITE_URL (set it when you add a custom domain) →

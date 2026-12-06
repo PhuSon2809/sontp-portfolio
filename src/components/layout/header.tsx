@@ -102,7 +102,7 @@ export function Header() {
     >
       <nav
         aria-label="Main"
-        className="glass-light flex w-full max-w-4xl items-center justify-between gap-4 rounded-2xl py-2 pr-2 pl-4 text-ink"
+        className="glass-nav flex w-full max-w-4xl items-center justify-between gap-4 rounded-2xl py-2 pr-2 pl-4 text-ink"
       >
         <Link href={hrefFor(SECTION_IDS.hero)} onClick={go(SECTION_IDS.hero)} aria-label={dict.nav.home}>
           <Logo />
